@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akasha Superfoods — Retail Store Locator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1b1b1b; }
+  .header { padding: 24px 28px 16px; border-bottom: 1px solid #f0f0f0; }
+  .header h1 { font-size: 20px; font-weight: 600; color: #1A3C34; margin-bottom: 2px; }
+  .header p { font-size: 12px; color: #888; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 16px 28px; background: #fafafa; border-bottom: 1px solid #f0f0f0; }
+  .stat { text-align: center; }
+  .stat-val { font-size: 22px; font-weight: 700; color: #1A3C34; }
+  .stat-label { font-size: 11px; color: #888; margin-top: 1px; }
+  .legend { display: flex; gap: 14px; padding: 10px 28px; flex-wrap: wrap; border-bottom: 1px solid #f0f0f0; }
+  .leg { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #555; }
+  .sw { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+  .map-wrap { position: relative; padding: 0 28px 8px; }
+  .tooltip { position: absolute; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 14px; font-size: 12px; pointer-events: none; display: none; box-shadow: 0 2px 8px rgba(0,0,0,0.12); z-index: 10; max-width: 240px; }
+  .tip-name { font-weight: 700; font-size: 13px; color: #1A3C34; margin-bottom: 3px; }
+  .tip-count { color: #1D9E75; font-weight: 600; margin-bottom: 3px; }
+  .tip-chains { color: #888; font-size: 11px; line-height: 1.5; }
+
+  .chain-table { margin: 0 28px 28px; }
+  .chain-table h2 { font-size: 13px; font-weight: 600; color: #1A3C34; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .05em; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { text-align: left; font-size: 11px; color: #888; padding: 6px 10px; border-bottom: 1px solid #f0f0f0; font-weight: 500; background: #fafafa; }
+  td { padding: 8px 10px; border-bottom: 1px solid #f8f8f8; vertical-align: middle; }
+  tr:hover td { background: #fafafa; }
+  .badge { display: inline-flex; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+  .bn { background: #E1F5EE; color: #0F6E56; }
+  .bs { background: #EAF3DE; color: #3B6D11; }
+  .bh { background: #E6F1FB; color: #185FA5; }
+  .bj { background: #FAEEDA; color: #854F0B; }
+  .bi { background: #F1EFE8; color: #5F5E5A; }
+  .bar-bg { background: #f0f0f0; border-radius: 3px; height: 6px; width: 100%; }
+  .bar-fg { background: #1D9E75; height: 6px; border-radius: 3px; }
+  @media (max-width: 600px) { .stats { grid-template-columns: repeat(2,1fr); } body { font-size: 13px; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Akasha Superfoods — Retail Store Locator</h1>
+  <p>Active store presence across the United States &nbsp;·&nbsp; As of April 2026</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-val">1,625</div><div class="stat-label">Unique store locations</div></div>
+  <div class="stat"><div class="stat-val">50</div><div class="stat-label">States covered</div></div>
+  <div class="stat"><div class="stat-val">17+</div><div class="stat-label">Retail chains</div></div>
+  <div class="stat"><div class="stat-val">10</div><div class="stat-label">Distribution partners</div></div>
+</div>
+
+<div class="legend">
+  <div class="leg"><div class="sw" style="background:#1A3C34"></div>300+ stores</div>
+  <div class="leg"><div class="sw" style="background:#1D9E75"></div>100–299</div>
+  <div class="leg"><div class="sw" style="background:#5DCAA5"></div>30–99</div>
+  <div class="leg"><div class="sw" style="background:#9FE1CB"></div>5–29</div>
+  <div class="leg"><div class="sw" style="background:#D8F3DC"></div>1–4</div>
+  <div class="leg"><div class="sw" style="background:#EFEFEF;border:1px solid #ddd"></div>None</div>
+</div>
+
+<div class="map-wrap">
+  <div class="tooltip" id="tip"></div>
+  <svg id="map" viewBox="0 0 960 600"></svg>
+</div>
+
+<div class="chain-table">
+  <h2>Chain summary</h2>
+  <table>
+    <thead><tr><th>Retail chain</th><th>Stores</th><th>Type</th><th>States</th><th style="width:100px">Share</th></tr></thead>
+    <tbody>
+      <tr><td style="font-weight:600">Vitamin Shoppe</td><td style="font-weight:600">640</td><td><span class="badge bh">Health &amp; Supplement</span></td><td style="color:#888">44</td><td><div class="bar-bg"><div class="bar-fg" style="width:100%;background:#185FA5"></div></div></td></tr>
+      <tr><td style="font-weight:600">Sprouts Farmers Market</td><td style="font-weight:600">474</td><td><span class="badge bn">Natural Grocery</span></td><td style="color:#888">24</td><td><div class="bar-bg"><div class="bar-fg" style="width:74%"></div></div></td></tr>
+      <tr><td style="font-weight:600">HEB</td><td style="font-weight:600">143</td><td><span class="badge bs">Specialty Grocer</span></td><td style="color:#888">1</td><td><div class="bar-bg"><div class="bar-fg" style="width:22%"></div></div></td></tr>
+      <tr><td style="font-weight:600">Fresh Thyme</td><td style="font-weight:600">70</td><td><span class="badge bn">Natural Grocery</span></td><td style="color:#888">8</td><td><div class="bar-bg"><div class="bar-fg" style="width:11%"></div></div></td></tr>
+      <tr><td style="font-weight:600">INFRA Independents</td><td style="font-weight:600">67</td><td><span class="badge bi">Independent Natural</span></td><td style="color:#888">15+</td><td><div class="bar-bg"><div class="bar-fg" style="width:10%;background:#888780"></div></div></td></tr>
+      <tr><td style="font-weight:600">Giant Eagle</td><td style="font-weight:600">48</td><td><span class="badge bs">Specialty Grocer</span></td><td style="color:#888">2</td><td><div class="bar-bg"><div class="bar-fg" style="width:7%"></div></div></td></tr>
+      <tr><td style="font-weight:600">Mother's Market</td><td style="font-weight:600">11</td><td><span class="badge bn">Natural Grocery</span></td><td style="color:#888">1</td><td><div class="bar-bg"><div class="bar-fg" style="width:2%"></div></div></td></tr>
+      <tr><td style="font-weight:600">Erewhon</td><td style="font-weight:600">11</td><td><span class="badge bs">Specialty Grocer</span></td><td style="color:#888">1</td><td><div class="bar-bg"><div class="bar-fg" style="width:2%"></div></div></td></tr>
+      <tr><td style="font-weight:600">Bristol Farms</td><td style="font-weight:600">12</td><td><span class="badge bs">Specialty Grocer</span></td><td style="color:#888">1</td><td><div class="bar-bg"><div class="bar-fg" style="width:2%"></div></div></td></tr>
+      <tr><td style="font-weight:600">Albertsons (ACI)</td><td style="font-weight:600">29</td><td><span class="badge bi">Mass Retail</span></td><td style="color:#888">1</td><td><div class="bar-bg"><div class="bar-fg" style="width:5%;background:#888780"></div></div></td></tr>
+      <tr><td style="font-weight:600">Earthbar</td><td style="font-weight:600">7</td><td><span class="badge bj">Juice Bar</span></td><td style="color:#888">1</td><td><div class="bar-bg"><div class="bar-fg" style="width:1%;background:#BA7517"></div></div></td></tr>
+      <tr><td style="font-weight:600">Central Market</td><td style="font-weight:600">7</td><td><span class="badge bs">Specialty Grocer</span></td><td style="color:#888">1</td><td><div class="bar-bg"><div class="bar-fg" style="width:1%"></div></div></td></tr>
+      <tr><td style="font-weight:600">Lazy Acres</td><td style="font-weight:600">6</td><td><span class="badge bn">Natural Grocery</span></td><td style="color:#888">1</td><td><div class="bar-bg"><div class="bar-fg" style="width:1%"></div></div></td></tr>
+      <tr><td style="font-weight:600">New Leaf Community Markets</td><td style="font-weight:600">6</td><td><span class="badge bn">Natural Grocery</span></td><td style="color:#888">1</td><td><div class="bar-bg"><div class="bar-fg" style="width:1%"></div></div></td></tr>
+      <tr><td style="font-weight:600">Lassen's Natural Foods</td><td style="font-weight:600">4</td><td><span class="badge bh">Health Food Store</span></td><td style="color:#888">1</td><td><div class="bar-bg"><div class="bar-fg" style="width:1%"></div></div></td></tr>
+      <tr><td style="color:#888">Single-store &amp; others</td><td style="color:#888">277</td><td><span class="badge bi">Various</span></td><td style="color:#888">25+</td><td><div class="bar-bg"><div class="bar-fg" style="width:43%;background:#888780"></div></div></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+const storeData = {
+  'California':     { n:360, chains:'Sprouts (153), Vitamin Shoppe (64), Erewhon (11), Bristol Farms (12), Lazy Acres (6), New Leaf (6), Clark\'s Nutrition (3), Earthbar (7), Mother\'s Market (11), Frazier Farms (3), Lassen\'s (4), Happier Grocery (1), + Independents' },
+  'Texas':          { n:223, chains:'Sprouts (60), HEB (100), Central Market (7), Vitamin Shoppe (54), INFRA Independents (1), Single-Store (1)' },
+  'Florida':        { n:134, chains:'Sprouts (58), Vitamin Shoppe (76)' },
+  'Pennsylvania':   { n:82,  chains:'Sprouts (7), Vitamin Shoppe (21), Fresh Thyme (10), Giant Eagle (39), INFRA (1), Single-Store (2), Other (2)' },
+  'New York':       { n:64,  chains:'Vitamin Shoppe (54), INFRA (4), NCG Co+op (2), Single-Store (3), Associated Grocers (1)' },
+  'Arizona':        { n:58,  chains:'Sprouts (48), Vitamin Shoppe (10)' },
+  'Illinois':       { n:50,  chains:'Vitamin Shoppe (30), Fresh Thyme (9), INFRA (11)' },
+  'New Mexico':     { n:42,  chains:'Sprouts (10), Vitamin Shoppe (3), Albertsons/United (29)' },
+  'Georgia':        { n:41,  chains:'Sprouts (17), Vitamin Shoppe (23), INFRA (1)' },
+  'Colorado':       { n:40,  chains:'Sprouts (34), Vitamin Shoppe (5), Single-Store (1)' },
+  'Ohio':           { n:40,  chains:'Vitamin Shoppe (19), Fresh Thyme (10), Giant Eagle (9), NCG Co+op (1), Single-Store (1)' },
+  'New Jersey':     { n:38,  chains:'Sprouts (5), Vitamin Shoppe (32), Single-Store (1)' },
+  'North Carolina': { n:38,  chains:'Sprouts (7), Vitamin Shoppe (27), INFRA (2), Single-Store (2)' },
+  'Maryland':       { n:35,  chains:'Sprouts (8), Vitamin Shoppe (19), Single-Store (8)' },
+  'Michigan':       { n:35,  chains:'Vitamin Shoppe (17), Fresh Thyme (15), INFRA (2), NCG Co+op (1)' },
+  'Virginia':       { n:33,  chains:'Sprouts (3), Vitamin Shoppe (25), INFRA (2), Single-Store (3)' },
+  'Nevada':         { n:24,  chains:'Sprouts (17), Vitamin Shoppe (7)' },
+  'Tennessee':      { n:24,  chains:'Sprouts (10), Vitamin Shoppe (14)' },
+  'Washington':     { n:24,  chains:'Sprouts (3), Vitamin Shoppe (21)' },
+  'South Carolina': { n:20,  chains:'Sprouts (2), Vitamin Shoppe (18)' },
+  'Indiana':        { n:19,  chains:'Vitamin Shoppe (10), Fresh Thyme (7), INFRA (2)' },
+  'Missouri':       { n:15,  chains:'Sprouts (3), Vitamin Shoppe (6), Fresh Thyme (6)' },
+  'Hawaii':         { n:13,  chains:'Vitamin Shoppe (6), INFRA (3), Down To Earth (1), Kauai Juice Co (1), Other (2)' },
+  'Oklahoma':       { n:13,  chains:'Sprouts (11), Vitamin Shoppe (2)' },
+  'Minnesota':      { n:13,  chains:'Vitamin Shoppe (7), Fresh Thyme (6)' },
+  'Connecticut':    { n:12,  chains:'Vitamin Shoppe (10), Single-Store (2)' },
+  'Massachusetts':  { n:11,  chains:'Vitamin Shoppe (11)' },
+  'Wisconsin':      { n:10,  chains:'Vitamin Shoppe (3), Fresh Thyme (6), INFRA (1)' },
+  'Utah':           { n:9,   chains:'Sprouts (7), Vitamin Shoppe (2)' },
+  'Kentucky':       { n:9,   chains:'Vitamin Shoppe (4), INFRA (5)' },
+  'Alabama':        { n:8,   chains:'Sprouts (3), Vitamin Shoppe (5)' },
+  'Louisiana':      { n:8,   chains:'Sprouts (1), Vitamin Shoppe (6), Associated Grocers (1)' },
+  'Oregon':         { n:7,   chains:'Vitamin Shoppe (5), Goodwin\'s Organic (1), Other (1)' },
+  'Kansas':         { n:6,   chains:'Sprouts (4), Vitamin Shoppe (1), INFRA (1)' },
+  'Idaho':          { n:6,   chains:'Vitamin Shoppe (3), INFRA (3)' },
+  'Delaware':       { n:5,   chains:'Sprouts (2), Vitamin Shoppe (3)' },
+  'New Hampshire':  { n:4,   chains:'Vitamin Shoppe (4)' },
+  'Nebraska':       { n:3,   chains:'Vitamin Shoppe (2), INFRA (1)' },
+  'Arkansas':       { n:2,   chains:'Vitamin Shoppe (2)' },
+  'Iowa':           { n:2,   chains:'Vitamin Shoppe (2)' },
+  'Maine':          { n:2,   chains:'Vitamin Shoppe (2)' },
+  'Mississippi':    { n:2,   chains:'Vitamin Shoppe (1), Single-Store (1)' },
+  'Rhode Island':   { n:2,   chains:'Vitamin Shoppe (2)' },
+  'Vermont':        { n:2,   chains:'Vitamin Shoppe (1), Single-Store (1)' },
+  'Montana':        { n:2,   chains:'INFRA (2)' },
+  'South Dakota':   { n:2,   chains:'INFRA (2)' },
+  'North Dakota':   { n:2,   chains:'INFRA (2)' },
+  'Wyoming':        { n:1,   chains:'Sprouts (1)' },
+  'Washington DC':  { n:1,   chains:'Vitamin Shoppe (1)' },
+  'West Virginia':  { n:1,   chains:'Single-Store (1)' },
+};
+
+function fillColor(n) {
+  if (!n) return '#EFEFEF';
+  if (n >= 300) return '#1A3C34';
+  if (n >= 100) return '#1D9E75';
+  if (n >= 30)  return '#5DCAA5';
+  if (n >= 5)   return '#9FE1CB';
+  return '#D8F3DC';
+}
+function textColor(n) {
+  if (n >= 300) return '#9FE1CB';
+  if (n >= 100) return '#fff';
+  if (n >= 30)  return '#085041';
+  return '#0F6E56';
+}
+
+const tip = document.getElementById('tip');
+const svg = d3.select('#map');
+const proj = d3.geoAlbersUsa().scale(1100).translate([480, 300]);
+const path = d3.geoPath(proj);
+
+d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json').then(us => {
+  const features = topojson.feature(us, us.objects.states).features;
+
+  svg.selectAll('path').data(features).join('path')
+    .attr('d', path)
+    .attr('stroke', '#fff')
+    .attr('stroke-width', 1)
+    .attr('fill', d => fillColor(storeData[d.properties.name]?.n))
+    .attr('cursor', d => storeData[d.properties.name]?.n ? 'pointer' : 'default')
+    .on('mousemove', function(event, d) {
+      const info = storeData[d.properties.name];
+      if (!info || !info.n) return;
+      tip.style.display = 'block';
+      const rect = document.getElementById('map').getBoundingClientRect();
+      tip.style.left = (event.clientX - rect.left + 14) + 'px';
+      tip.style.top  = (event.clientY - rect.top - 10) + 'px';
+      tip.innerHTML = `<div class="tip-name">${d.properties.name}</div><div class="tip-count">${info.n} store${info.n>1?'s':''}</div><div class="tip-chains">${info.chains}</div>`;
+    })
+    .on('mouseleave', () => tip.style.display = 'none');
+
+  svg.selectAll('text').data(features.filter(d => (storeData[d.properties.name]?.n||0) >= 5))
+    .join('text')
+    .attr('transform', d => { const c = path.centroid(d); return (c && !isNaN(c[0])) ? `translate(${c})` : null; })
+    .attr('text-anchor', 'middle').attr('dy', '0.35em')
+    .attr('font-size', d => storeData[d.properties.name]?.n >= 100 ? 12 : 10)
+    .attr('font-weight', '700')
+    .attr('fill', d => textColor(storeData[d.properties.name]?.n))
+    .attr('pointer-events', 'none')
+    .text(d => storeData[d.properties.name]?.n || '');
+});
+</script>
+</body>
+</html>
